@@ -1,0 +1,48 @@
+{
+  "name": "MEO Class 2 — Oral Exam Q&A",
+  "short_name": "MEO Class 2",
+  "description": "Class 2 MEO Oral Exam Question Bank with 1186 questions and AI-generated answers",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0f1e",
+  "theme_color": "#c9a84c",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["education", "reference"],
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Main Engine Questions",
+      "short_name": "Main Engine",
+      "description": "Jump to Main Engine topic",
+      "url": "/index.html?cat=me"
+    },
+    {
+      "name": "MARPOL & Environment",
+      "short_name": "MARPOL",
+      "description": "Jump to MARPOL Annex VI questions",
+      "url": "/index.html?cat=marpol"
+    },
+    {
+      "name": "Electrical Questions",
+      "short_name": "Electrical",
+      "description": "Jump to Electrical topic",
+      "url": "/index.html?cat=elec"
+    }
+  ]
+}

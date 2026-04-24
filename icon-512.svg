@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="80" fill="#0a0f1e"/>
+  <rect x="40" y="40" width="432" height="432" rx="60" fill="#0d1530"/>
+  <text x="256" y="200" font-family="Georgia,serif" font-size="120" font-weight="bold" fill="#c9a84c" text-anchor="middle">II</text>
+  <text x="256" y="290" font-family="Arial,sans-serif" font-size="38" font-weight="bold" fill="#22d3ee" text-anchor="middle">MEO CLASS 2</text>
+  <text x="256" y="340" font-family="Arial,sans-serif" font-size="26" fill="#64748b" text-anchor="middle">ORAL EXAM Q&amp;A</text>
+  <rect x="80" y="370" width="352" height="3" fill="#1e2d4a"/>
+  <text x="256" y="420" font-family="Arial,sans-serif" font-size="22" fill="#c9a84c" text-anchor="middle">1186 Questions · AI Answers</text>
+</svg>

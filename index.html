@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c9a84c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MEO Class 2">
+<meta name="description" content="MEO Class 2 Oral Exam — 1186 questions with AI-generated answers">
+<title>MEO Class 2 — Oral Exam Q&A</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0a0f1e;
+  --deep: #0d1530;
+  --card: #111827;
+  --card2: #151f35;
+  --border: #1e2d4a;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cyan: #22d3ee;
+  --cyan-dim: #0e7490;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --green: #10b981;
+  --red: #ef4444;
+  --orange: #f97316;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #0a1028 0%, #0d1a3a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: calc(12px + var(--safe-top)) 16px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-badge {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 900;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.logo-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.2;
+}
+.logo-text p {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.header-stats {
+  display: flex;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cyan);
+  display: block;
+  line-height: 1;
+}
+.stat-label { color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ── INSTALL BANNER ── */
+.install-banner {
+  background: linear-gradient(90deg, rgba(201,168,76,0.15), rgba(201,168,76,0.08));
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  display: none;
+}
+.install-banner.show { display: flex; }
+.install-text { font-size: 12px; color: var(--gold-light); }
+.install-text strong { display: block; font-size: 13px; }
+.btn-install {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+  flex-shrink: 0;
+}
+.btn-dismiss {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+/* ── SEARCH ── */
+.search-bar {
+  background: var(--deep);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  position: sticky;
+  top: 64px;
+  z-index: 190;
+}
+.search-wrap {
+  position: relative;
+}
+.search-icon {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 40px 11px 38px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus { border-color: var(--cyan-dim); }
+.search-clear {
+  position: absolute;
+  right: 10px; top: 50%;
+  transform: translateY(-50%);
+  background: var(--border);
+  border: none;
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  display: none;
+}
+.search-clear.show { display: flex; }
+
+/* ── TAB BAR ── */
+.tab-bar {
+  background: var(--deep);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  gap: 0;
+  padding: 0 8px;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.tab-btn .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.tab-btn .count {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px;
+  background: rgba(255,255,255,0.06);
+  padding: 1px 5px;
+  border-radius: 8px;
+}
+
+/* ── FILTER PILLS ── */
+.filter-row {
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  background: var(--navy);
+  border-bottom: 1px solid var(--border);
+}
+.pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+.pill.active { background: rgba(201,168,76,0.15); border-color: var(--gold); color: var(--gold); }
+
+/* ── CONTENT ── */
+.content {
+  padding: 12px 12px calc(80px + var(--safe-bot));
+}
+
+/* ── SECTION HEADER ── */
+.section-hdr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 4px 8px;
+}
+.section-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.section-name { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); }
+.section-cnt { margin-left: auto; font-family: 'Source Code Pro', monospace; font-size: 11px; color: var(--muted); }
+
+/* ── QUESTION CARD ── */
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.q-card:active { transform: scale(0.99); }
+.q-card.answered { border-color: rgba(16,185,129,0.25); background: rgba(16,185,129,0.03); }
+.q-card.loading { border-color: rgba(34,211,238,0.3); }
+
+.q-header {
+  padding: 12px 12px 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.q-num {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  min-width: 28px;
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+.q-text {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  word-break: break-word;
+}
+.q-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.btn-ans {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  border-radius: 7px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+  min-width: 68px;
+  text-align: center;
+}
+.btn-ans:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-ans.done {
+  background: rgba(16,185,129,0.15);
+  color: var(--green);
+  border: 1px solid rgba(16,185,129,0.3);
+}
+.q-arrow {
+  color: var(--muted);
+  font-size: 10px;
+  transition: transform 0.2s;
+  line-height: 1;
+}
+.q-arrow.open { transform: rotate(180deg); }
+
+/* ── ANSWER PANEL ── */
+.q-answer {
+  display: none;
+  border-top: 1px solid var(--border);
+}
+.q-answer.open { display: block; }
+.answer-body {
+  padding: 14px 14px 14px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #b8c8e0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.loading-anim {
+  padding: 18px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cyan);
+  font-size: 12px;
+}
+.dots span {
+  display: inline-block;
+  width: 5px; height: 5px;
+  background: var(--cyan);
+  border-radius: 50%;
+  margin: 0 2px;
+  animation: pulse 1.2s infinite ease-in-out;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pulse {
+  0%,80%,100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ── BOTTOM FAB ── */
+.fab {
+  position: fixed;
+  bottom: calc(16px + var(--safe-bot));
+  right: 16px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.fab-btn {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  border-radius: 28px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab-btn:active { transform: scale(0.96); }
+.fab-btn:disabled { opacity: 0.5; }
+.fab-progress {
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 11px;
+  color: var(--gold);
+  font-family: 'Source Code Pro', monospace;
+  display: none;
+}
+.fab-progress.show { display: block; }
+
+/* ── EMPTY STATE ── */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+.empty .icon { font-size: 40px; margin-bottom: 10px; }
+
+/* ── HIGHLIGHT ── */
+.hl { background: rgba(201,168,76,0.25); color: var(--gold-light); border-radius: 2px; padding: 0 1px; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap {
+  background: var(--border);
+  height: 3px;
+  width: 100%;
+}
+.progress-bar-fill {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--cyan));
+  transition: width 0.4s ease;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: calc(90px + var(--safe-bot));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 13px;
+  color: var(--text);
+  z-index: 999;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── MODAL (Topic picker) ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 400;
+  display: none;
+  align-items: flex-end;
+}
+.modal-overlay.show { display: flex; }
+.modal-sheet {
+  background: var(--card);
+  border-radius: 20px 20px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  width: 100%;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 0 0 calc(20px + var(--safe-bot));
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-handle {
+  width: 40px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 12px auto 16px;
+}
+.sheet-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+  padding: 0 16px 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.topic-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.topic-item:active { background: rgba(255,255,255,0.04); }
+.topic-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.topic-name { flex: 1; font-size: 14px; color: var(--text); }
+.topic-cnt { font-family: 'Source Code Pro', monospace; font-size: 12px; color: var(--muted); }
+.topic-check { color: var(--gold); font-size: 16px; opacity: 0; }
+.topic-item.selected .topic-check { opacity: 1; }
+
+/* Responsive for tablets */
+@media (min-width: 600px) {
+  .content { padding: 16px 20px calc(90px + var(--safe-bot)); max-width: 700px; margin: 0 auto; }
+  .q-text { font-size: 14px; }
+  .answer-body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-row">
+    <div class="logo">
+      <div class="logo-badge">II</div>
+      <div class="logo-text">
+        <h1>MEO Class 2 Orals</h1>
+        <p>AI-Powered Question Bank</p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat">
+        <span class="stat-num" id="statTotal">1186</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statDone">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap" style="margin-top:10px">
+    <div class="progress-bar-fill" id="progBar" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- INSTALL BANNER -->
+<div class="install-banner" id="installBanner">
+  <div class="install-text">
+    <strong>📱 Install as App</strong>
+    Works offline · No Play Store needed
+  </div>
+  <button class="btn-install" id="installBtn">Install</button>
+  <button class="btn-dismiss" onclick="dismissInstall()">✕</button>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="search" id="searchInput"
+      placeholder="Search questions… NOx, boiler, turbocharger…"
+      autocomplete="off" autocorrect="off" spellcheck="false">
+    <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+  </div>
+</div>
+
+<!-- TOPIC TABS -->
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" onclick="setCat('all',this)" data-cat="all">
+    All <span class="count" id="cnt-all">1186</span>
+  </button>
+</div>
+
+<!-- FILTER PILLS -->
+<div class="filter-row">
+  <button class="pill active" onclick="setFilter('all',this)">All</button>
+  <button class="pill" onclick="setFilter('unanswered',this)">Unanswered</button>
+  <button class="pill" onclick="setFilter('answered',this)">✓ Answered</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="content"></div>
+
+<!-- EMPTY -->
+<div class="empty" id="emptyState" style="display:none">
+  <div class="icon">🔍</div>
+  <div>No questions match your search.</div>
+</div>
+
+<!-- FAB -->
+<div class="fab">
+  <div class="fab-progress" id="fabProgress"></div>
+  <button class="fab-btn" id="fabBtn" onclick="answerAllVisible()">
+    <span>⚡</span> Answer Visible
+  </button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TOPIC MODAL -->
+<div class="modal-overlay" id="topicModal" onclick="closeTopicModal(event)">
+  <div class="modal-sheet" id="topicSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Choose Topic</div>
+    <div id="topicList"></div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script>
+// ══════════════════════════════════════════════════════
+// CATEGORIES
+// ══════════════════════════════════════════════════════
+const categories = [
+  { id:'me',     name:'Main Engine',      color:'#f59e0b' },
+  { id:'fuel',   name:'Fuel & Injection', color:'#f97316' },
+  { id:'marpol', name:'MARPOL & Env.',    color:'#10b981' },
+  { id:'lo',     name:'Lube Oil',         color:'#8b5cf6' },
+  { id:'boiler', name:'Boiler & Steam',   color:'#ec4899' },
+  { id:'ref',    name:'Refrigeration',    color:'#22d3ee' },
+  { id:'elec',   name:'Electrical',       color:'#a3e635' },
+  { id:'safety', name:'Safety & Fire',    color:'#ef4444' },
+  { id:'ism',    name:'ISM & Regs',       color:'#c9a84c' },
+  { id:'maint',  name:'Maintenance',      color:'#38bdf8' },
+  { id:'intro',  name:'General',          color:'#94a3b8' },
+  { id:'misc',   name:'Misc',             color:'#64748b' },
+];
+
+function assignCat(text) {
+  const t = text.toLowerCase();
+  if (/\b(annex.?6|annex vi|marpol|sox|nox|sulphur limit|scrubber|eiapp|iopp|ozone|odp|gwp|refrigerant gas|r22|hfc|hcfc|emission|regulate)\b/.test(t)) return 'marpol';
+  if (/\b(fuel oil|bdn|bunker|injection|vit|draw card|power card|compression card|light spring|fuel pump|injector|catfine|vanadium|ccai|hfo|lsmgo|sfoc|fuel prop|flash point|pour point|viscosity|fuel analys|fuel test|fuel quality|spill port|delivery valve)\b/.test(t)) return 'fuel';
+  if (/\b(lube oil|lubricant|lo analys|tbn|bn number|tan |san |crankcase oil|cylinder oil|4 stroke oil|bearing oil|batch purif|contamina|lo test|lube oil prop)\b/.test(t)) return 'lo';
+  if (/\b(boiler|steam|safety valve|gauge glass|refractory|boiler water|drum|tube leak|feed water|economiser|superheated|saturated|copt|bfw|blowdown|boiler survey|boiler alarm)\b/.test(t)) return 'boiler';
+  if (/\b(refer|refriger|compressor|expansion valve|condenser|evaporator|hp cut|lp cut|refrigerant|r134|r404|r410|r744|ac system|air condition|cargo tank temp)\b/.test(t)) return 'ref';
+  if (/\b(electric|motor|switchboard|star.?delta|alternator|avr|generator|voltage|current|ir test|insulation|megger|fuse|relay|circuit|protection|earth.?fault|loto|short circuit|single phas|parallel|frequency|power factor|thyristor|diode|transformer|ups|shore power|high voltage|dol|soft start|field flash|nsr|ner|ocr)\b/.test(t)) return 'elec';
+  if (/\b(ism|sms|smc|doc|mlc|stcw|mca|msn|mgn|min notice|coswp|pms|risk assess|permit to work|work permit|survey|classification|psc|flag|sopep|seemp|eexi|cii|stcw|solas)\b/.test(t)) return 'ism';
+  if (/\b(fire|co2|foam|hi.fog|water mist|sprinkler|extingui|smoke detect|heat detect|flame detect|scba|ba set|eebd|lifeboat|lsa|rescue|muster|abandon|emergency pump|fire plan|fire fight)\b/.test(t)) return 'safety';
+  if (/\b(overhaul|decarb|piston|liner|cylinder head|bearing|crankshaft|turbocharger|exhaust valve|fuel pump overhaul|injector overhaul|main bearing|bottom end|connecting rod|crosshead|unit overhaul|liner removal|crankcase inspection)\b/.test(t)) return 'maint';
+  if (/\b(main engine|timing diagram|valve timing|stroke|scavenge|start air|starting air|reversing|indicator card|man b.?w|sulzer|rta|mc-c|slow down|shut down|2.?stroke|4.?stroke|camshaft|fuel cam|exhaust cam|crosshead|tie rod|holding down|thrust block)\b/.test(t)) return 'me';
+  if (/\b(type of ship|general experience|syllabus|which exam|sailing|handover|take over|responsibili|watch.?keep|second engineer|2e duties)\b/.test(t)) return 'intro';
+  return 'misc';
+}
+
+// ══════════════════════════════════════════════════════
+// BUILD QUESTIONS
+// ══════════════════════════════════════════════════════
+const questions = rawQuestions.map((q, i) => ({
+  id: i + 1,
+  text: q,
+  cat: assignCat(q),
+  answer: null,
+  loading: false,
+  open: false,
+}));
+
+// Load saved answers from localStorage
+function loadSaved() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('meo_answers') || '{}');
+    Object.entries(saved).forEach(([id, ans]) => {
+      const q = questions.find(q => q.id === +id);
+      if (q) q.answer = ans;
+    });
+  } catch(e) {}
+}
+function saveAnswer(id, ans) {
+  try {
+    const saved = JSON.parse(localStorage.getItem('meo_answers') || '{}');
+    saved[id] = ans;
+    localStorage.setItem('meo_answers', JSON.stringify(saved));
+  } catch(e) {}
+}
+loadSaved();
+
+// Category counts
+const catCounts = {};
+questions.forEach(q => { catCounts[q.cat] = (catCounts[q.cat] || 0) + 1; });
+
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+let currentCat = 'all';
+let currentFilter = 'all';
+let searchTerm = '';
+
+// ══════════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════════
+function buildTabs() {
+  const bar = document.getElementById('tabBar');
+  const allBtn = bar.querySelector('[data-cat="all"]');
+  categories.forEach(c => {
+    if (!catCounts[c.id]) return;
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn';
+    btn.dataset.cat = c.id;
+    btn.onclick = () => setCat(c.id, btn);
+    btn.innerHTML = `<div class="dot" style="background:${c.color}"></div>${c.name} <span class="count">${catCounts[c.id]}</span>`;
+    bar.appendChild(btn);
+  });
+}
+buildTabs();
+
+function setCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  renderList();
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderList();
+}
+
+// ══════════════════════════════════════════════════════
+// SEARCH
+// ══════════════════════════════════════════════════════
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+
+searchInput.addEventListener('input', e => {
+  searchTerm = e.target.value.trim();
+  searchClear.classList.toggle('show', searchTerm.length > 0);
+  renderList();
+});
+
+function clearSearch() {
+  searchInput.value = '';
+  searchTerm = '';
+  searchClear.classList.remove('show');
+  searchInput.focus();
+  renderList();
+}
+
+// ══════════════════════════════════════════════════════
+// FILTER
+// ══════════════════════════════════════════════════════
+function getVisible() {
+  return questions.filter(q => {
+    if (currentCat !== 'all' && q.cat !== currentCat) return false;
+    if (currentFilter === 'answered' && !q.answer) return false;
+    if (currentFilter === 'unanswered' && q.answer) return false;
+    if (searchTerm && !q.text.toLowerCase().includes(searchTerm.toLowerCase())) return false;
+    return true;
+  });
+}
+
+// ══════════════════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════════════════
+function hl(text) {
+  if (!searchTerm) return text;
+  const re = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<span class="hl">$1</span>');
+}
+
+function renderList() {
+  const visible = getVisible();
+  const container = document.getElementById('content');
+  const empty = document.getElementById('emptyState');
+
+  if (visible.length === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  // Group by category
+  const grouped = {};
+  visible.forEach(q => {
+    if (!grouped[q.cat]) grouped[q.cat] = [];
+    grouped[q.cat].push(q);
+  });
+
+  let html = '';
+  Object.entries(grouped).forEach(([catId, qs]) => {
+    const cat = categories.find(c => c.id === catId) || { name:'Other', color:'#64748b' };
+    html += `<div class="section-hdr">
+      <div class="section-dot" style="background:${cat.color}"></div>
+      <div class="section-name">${cat.name}</div>
+      <div class="section-cnt">${qs.length}</div>
+    </div>`;
+    qs.forEach(q => { html += cardHTML(q); });
+  });
+
+  container.innerHTML = html;
+  updateStats();
+}
+
+function cardHTML(q) {
+  const answered = !!q.answer;
+  const loading = q.loading;
+  let ansPanel = '';
+
+  if (loading) {
+    ansPanel = `<div class="q-answer open">
+      <div class="loading-anim">
+        <div class="dots"><span></span><span></span><span></span></div>
+        Generating answer…
+      </div>
+    </div>`;
+  } else if (answered && q.open) {
+    ansPanel = `<div class="q-answer open">
+      <div class="answer-body">${q.answer.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+    </div>`;
+  } else if (answered) {
+    ansPanel = `<div class="q-answer" id="ans-${q.id}">
+      <div class="answer-body">${q.answer.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+    </div>`;
+  }
+
+  const btnLabel = loading ? '⏳' : answered ? '✓ View' : '⚡ Answer';
+  const btnClass = answered ? 'btn-ans done' : 'btn-ans';
+
+  return `<div class="q-card${answered?' answered':''}${loading?' loading':''}" id="card-${q.id}">
+    <div class="q-header" onclick="toggleQ(${q.id})">
+      <div class="q-num">#${q.id}</div>
+      <div class="q-text">${hl(q.text)}</div>
+      <div class="q-right">
+        <button class="${btnClass}" onclick="event.stopPropagation();handleBtn(${q.id})" ${loading?'disabled':''}>${btnLabel}</button>
+        ${answered ? `<div class="q-arrow${q.open?' open':''}" id="arr-${q.id}">▾</div>` : ''}
+      </div>
+    </div>
+    ${ansPanel}
+  </div>`;
+}
+
+function handleBtn(id) {
+  const q = questions.find(q => q.id === id);
+  if (!q) return;
+  if (q.answer) {
+    toggleQ(id);
+  } else {
+    answerOne(id);
+  }
+}
+
+function toggleQ(id) {
+  const q = questions.find(q => q.id === id);
+  if (!q || !q.answer) return;
+  q.open = !q.open;
+  const ans = document.getElementById(`ans-${id}`);
+  const arr = document.getElementById(`arr-${id}`);
+  if (ans) ans.classList.toggle('open', q.open);
+  if (arr) arr.classList.toggle('open', q.open);
+}
+
+// ══════════════════════════════════════════════════════
+// AI ANSWER
+// ══════════════════════════════════════════════════════
+async function callClaude(qText, qNum) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: `You are a highly experienced Chief Engineer and MEO examiner with 30+ years sea service. Answer MEO Class 2 oral exam questions comprehensively and accurately. Include specific values, regulations, and practical procedures. Keep answers focused 150-400 words. Use plain text, numbered lists where helpful. No markdown symbols.`,
+      messages: [{ role:'user', content:`Q${qNum}: ${qText}` }]
+    })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.content.map(b => b.text||'').join('');
+}
+
+async function answerOne(id) {
+  const q = questions.find(q => q.id === id);
+  if (!q || q.loading || q.answer) return;
+  q.loading = true;
+  q.open = false;
+  refreshCard(id);
+  try {
+    const ans = await callClaude(q.text, id);
+    q.answer = ans;
+    q.loading = false;
+    q.open = true;
+    saveAnswer(id, ans);
+    updateStats();
+    refreshCard(id);
+    showToast('✓ Answer ready');
+  } catch(e) {
+    q.loading = false;
+    refreshCard(id);
+    showToast('⚠ Error — check connection');
+  }
+}
+
+async function answerAllVisible() {
+  const btn = document.getElementById('fabBtn');
+  const prog = document.getElementById('fabProgress');
+  const visible = getVisible().filter(q => !q.answer && !q.loading);
+  if (!visible.length) { showToast('All visible questions answered!'); return; }
+
+  btn.disabled = true;
+  prog.classList.add('show');
+  const BATCH = 3;
+  for (let i = 0; i < visible.length; i += BATCH) {
+    const batch = visible.slice(i, i + BATCH);
+    await Promise.all(batch.map(q => answerOne(q.id)));
+    prog.textContent = `${Math.min(i+BATCH, visible.length)}/${visible.length}`;
+  }
+  btn.disabled = false;
+  prog.classList.remove('show');
+  showToast('✓ All done!');
+}
+
+function refreshCard(id) {
+  const q = questions.find(q => q.id === id);
+  const card = document.getElementById(`card-${id}`);
+  if (!card || !q) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = cardHTML(q);
+  card.replaceWith(tmp.firstElementChild);
+}
+
+// ══════════════════════════════════════════════════════
+// STATS
+// ══════════════════════════════════════════════════════
+function updateStats() {
+  const done = questions.filter(q => q.answer).length;
+  const total = questions.length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('progBar').style.width = `${(done/total*100).toFixed(1)}%`;
+}
+updateStats();
+
+// ══════════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════════════════════════════
+// PWA INSTALL
+// ══════════════════════════════════════════════════════
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!localStorage.getItem('installDismissed')) {
+    document.getElementById('installBanner').classList.add('show');
+  }
+});
+
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+  if (outcome === 'accepted') showToast('📱 Installing app…');
+});
+
+function dismissInstall() {
+  document.getElementById('installBanner').classList.remove('show');
+  localStorage.setItem('installDismissed', '1');
+}
+
+window.addEventListener('appinstalled', () => {
+  showToast('✓ App installed!');
+  document.getElementById('installBanner').classList.remove('show');
+});
+
+// ══════════════════════════════════════════════════════
+// SERVICE WORKER
+// ══════════════════════════════════════════════════════
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      console.log('[App] SW registered');
+    }).catch(err => console.log('[App] SW error:', err));
+  });
+}
+
+// ══════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════
+// Handle URL params for shortcuts
+const params = new URLSearchParams(location.search);
+if (params.get('cat')) {
+  const catParam = params.get('cat');
+  const tabBtn = document.querySelector(`[data-cat="${catParam}"]`);
+  if (tabBtn) {
+    currentCat = catParam;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    tabBtn.classList.add('active');
+  }
+}
+
+renderList();
+</script>
+</body>
+</html>
